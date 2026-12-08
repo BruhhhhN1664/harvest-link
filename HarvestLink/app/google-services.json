@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "712315668285",
+    "project_id": "mad123-5fbc3",
+    "storage_bucket": "mad123-5fbc3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:712315668285:android:8fe347baae8aa1187c6754",
+        "android_client_info": {
+          "package_name": "com.harvestlink.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCytrgc6KGBOtsfGUZWsomokH9KN3rrWHo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

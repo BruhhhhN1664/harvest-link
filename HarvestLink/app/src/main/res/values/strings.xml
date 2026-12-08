@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="grades">
+        <item>Grade A</item>
+        <item>Grade B</item>
+        <item>Grade C</item>
+    </string-array>
+    <string-array name="grade_filter">
+        <item>Any grade</item>
+        <item>Grade A</item>
+        <item>Grade B</item>
+        <item>Grade C</item>
+    </string-array>
+    <string-array name="payment_terms">
+        <item>Cash on delivery</item>
+        <item>Within 3 days after delivery</item>
+        <item>Within 7 days after delivery</item>
+        <item>Within 15 days after delivery</item>
+        <item>Other (see quality notes)</item>
+    </string-array>
+</resources>

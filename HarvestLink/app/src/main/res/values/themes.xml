@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HarvestLink" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/leaf</item>
+        <item name="colorPrimaryVariant">@color/leaf_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/tomato</item>
+        <item name="colorOnSecondary">@color/white</item>
+    </style>
+</resources>

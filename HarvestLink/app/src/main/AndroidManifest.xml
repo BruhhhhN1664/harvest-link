@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.harvestlink.app">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="HarvestLink"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.HarvestLink">
+
+        <activity android:name=".LoginActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".RegisterActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".MyListingsActivity" android:exported="false" />
+        <activity android:name=".ListingFormActivity" android:exported="false" />
+        <activity android:name=".BrowseActivity" android:exported="false" />
+        <activity android:name=".ListingDetailActivity" android:exported="false" />
+        <activity android:name=".OrdersActivity" android:exported="false" />
+        <activity android:name=".OrderDetailActivity" android:exported="false" />
+        <activity android:name=".OrderChatActivity" android:exported="false" />
+        <activity android:name=".ChatsActivity" android:exported="false" />
+        <activity android:name=".OrderTrackingActivity" android:exported="false" />
+        <activity android:name=".PriceReportsActivity" android:exported="false" />
+        <activity android:name=".NotificationsActivity" android:exported="false" />
+        <activity android:name=".AdminActivity" android:exported="false" />
+
+        <receiver android:name=".ReminderReceiver" android:exported="false" />
+    </application>
+</manifest>
