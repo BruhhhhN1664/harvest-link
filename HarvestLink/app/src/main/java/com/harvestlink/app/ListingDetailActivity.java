@@ -1,9 +1,14 @@
 package com.harvestlink.app;
 
+import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 
@@ -13,9 +18,11 @@ public class ListingDetailActivity extends BaseActivity {
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
     private HarvestListing listing;
     private TextView tvInfo;
-    private EditText etKg, etPrice, etNotes;
-    private Spinner spPayment;
+    private EditText etKg, etPrice, etNotes, etGcashNumber;
+    private Spinner spPayment, spPaymentMethod;
+    private LinearLayout layoutGcash;
     private Button btnDelivery, btnSubmit;
+    private ImageView ivListingGrowerQr;
     private long deliveryDate = 0;
 
     @Override
@@ -29,7 +36,11 @@ public class ListingDetailActivity extends BaseActivity {
         etKg = findViewById(R.id.etKg);
         etPrice = findViewById(R.id.etPrice);
         etNotes = findViewById(R.id.etNotes);
+        etGcashNumber = findViewById(R.id.etGcashNumber);
+        ivListingGrowerQr = findViewById(R.id.ivListingGrowerQr);
         spPayment = findViewById(R.id.spPayment);
+        spPaymentMethod = findViewById(R.id.spPaymentMethod);
+        layoutGcash = findViewById(R.id.layoutGcash);
         btnDelivery = findViewById(R.id.btnDelivery);
         btnSubmit = findViewById(R.id.btnSubmit);
 
@@ -37,6 +48,19 @@ public class ListingDetailActivity extends BaseActivity {
                 android.R.layout.simple_spinner_item);
         pa.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spPayment.setAdapter(pa);
+
+        ArrayAdapter<CharSequence> pma = ArrayAdapter.createFromResource(this, R.array.payment_methods,
+                android.R.layout.simple_spinner_item);
+        pma.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spPaymentMethod.setAdapter(pma);
+        spPaymentMethod.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                layoutGcash.setVisibility(position == 1 ? View.VISIBLE : View.GONE);
+            }
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {}
+        });
 
         btnDelivery.setOnClickListener(v -> Util.pickDate(this, deliveryDate, ms -> {
             deliveryDate = ms;
@@ -52,11 +76,26 @@ public class ListingDetailActivity extends BaseActivity {
                 tvInfo.setText("This listing no longer exists.");
                 return;
             }
-            tvInfo.setText(Util.kg(listing.quantityKg) + " - " + Util.nz(listing.grade)
-                    + "\nGrower: " + Util.nz(listing.growerName)
-                    + "\nLocation: " + Util.nz(listing.location)
-                    + "\nExpected harvest: " + Util.date(listing.harvestDate)
-                    + "\nAsking price: " + Util.peso(listing.askingPrice) + " per kg");
+            StringBuilder info = new StringBuilder();
+            info.append(Util.kg(listing.quantityKg)).append(" - ").append(Util.nz(listing.grade))
+                    .append("\nGrower: ").append(Util.nz(listing.growerName))
+                    .append("\nLocation: ").append(Util.nz(listing.location))
+                    .append("\nExpected harvest: ").append(Util.date(listing.harvestDate))
+                    .append("\nAsking price: ").append(Util.peso(listing.askingPrice)).append(" per kg");
+            String acceptedPay = listing.acceptedPayment == null ? "Cash on Delivery & GCash" : listing.acceptedPayment;
+            info.append("\nAccepted payment: ").append(acceptedPay);
+            if (listing.growerGcashNumber != null && !listing.growerGcashNumber.isEmpty()) {
+                info.append("\nGrower GCash #: ").append(listing.growerGcashNumber);
+            }
+            tvInfo.setText(info.toString());
+
+            if (listing.growerGcashQr != null && !listing.growerGcashQr.isEmpty()) {
+                try {
+                    ivListingGrowerQr.setImageURI(Uri.parse(listing.growerGcashQr));
+                    ivListingGrowerQr.setVisibility(View.VISIBLE);
+                } catch (Exception ignored) {}
+            }
+
             etPrice.setText(Util.plain(listing.askingPrice));
             btnSubmit.setEnabled(true);
         }).addOnFailureListener(e -> Util.toast(this, "Could not load listing: " + e.getMessage()));
@@ -71,6 +110,16 @@ public class ListingDetailActivity extends BaseActivity {
         }
         if (price <= 0) { etPrice.setError("Enter your proposed price per kg"); return; }
         if (deliveryDate == 0) { Util.toast(this, "Pick a delivery date"); return; }
+
+        String paymentMethod = spPaymentMethod.getSelectedItemPosition() == 1 ? "GCash" : "Cash on Delivery (COD)";
+        String enteredGcashNum = etGcashNumber.getText().toString().trim();
+        final String finalGcashNum = ("GCash".equals(paymentMethod) && enteredGcashNum.isEmpty() && listing.growerGcashNumber != null) ? listing.growerGcashNumber : enteredGcashNum;
+        final String finalGcashQr = ("GCash".equals(paymentMethod) && listing.growerGcashQr != null) ? listing.growerGcashQr : "";
+
+        if ("GCash".equals(paymentMethod) && finalGcashNum.isEmpty()) {
+            etGcashNumber.setError("Enter your GCash mobile number");
+            return;
+        }
 
         btnSubmit.setEnabled(false);
         Session.load(false, p -> {
@@ -93,13 +142,16 @@ public class ListingDetailActivity extends BaseActivity {
             o.agreedPrice = price;
             o.deliveryDate = deliveryDate;
             o.paymentTerms = (String) spPayment.getSelectedItem();
+            o.paymentMethod = paymentMethod;
+            o.gcashNumber = finalGcashNum;
+            o.gcashDetails = finalGcashQr;
             o.qualityNotes = Util.str(etNotes);
             o.status = Constants.ORDER_PENDING;
             o.createdAt = now;
             o.updatedAt = now;
 
             db.collection(Constants.ORDERS).add(o).addOnSuccessListener(ref -> {
-                Notifier.send(listing.growerId, "New order request from " + o.buyerName + ": "
+                Notifier.send(listing.growerId, "New order request from " + o.buyerName + " (" + paymentMethod + "): "
                         + Util.kg(kg) + " at " + Util.peso(price) + "/kg.", "order", now);
                 Util.toast(this, "Order request sent to the grower");
                 finish();

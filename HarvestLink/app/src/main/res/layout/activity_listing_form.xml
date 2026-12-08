@@ -27,6 +27,37 @@
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:inputType="numberDecimal" />
     </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="14dp" android:text="Accepted Payment Options" android:textSize="14sp" android:textStyle="bold" />
+    <Spinner android:id="@+id/spAcceptedPayment" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:minHeight="48dp" />
+
+    <LinearLayout android:id="@+id/layoutGrowerGcash" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:visibility="gone">
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:hint="Your GCash Mobile Number">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etGrowerGcashNumber"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="phone" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <Button android:id="@+id/btnPickGrowerQr"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:text="Upload Your GCash QR Code Picture" />
+
+        <ImageView android:id="@+id/ivGrowerQrPreview"
+            android:layout_width="140dp" android:layout_height="140dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            android:contentDescription="Grower GCash QR Code" />
+    </LinearLayout>
+
     <CheckBox android:id="@+id/cbClosed" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:layout_marginTop="10dp" android:text="Mark as closed / sold out" />
     <Button android:id="@+id/btnSave"

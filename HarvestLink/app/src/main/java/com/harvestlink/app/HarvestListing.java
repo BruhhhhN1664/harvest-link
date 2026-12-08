@@ -11,6 +11,9 @@ public class HarvestListing {
     public String grade;
     public long harvestDate;
     public double askingPrice;
+    public String acceptedPayment;     // Cash on Delivery & GCash | Cash on Delivery only | GCash only
+    public String growerGcashNumber;
+    public String growerGcashQr;       // image URI string
     public String status;
     public long createdAt;
 

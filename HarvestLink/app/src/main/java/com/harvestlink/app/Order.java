@@ -22,6 +22,9 @@ public class Order {
 
     public long deliveryDate;
     public String paymentTerms;
+    public String paymentMethod;     // COD | GCash
+    public String gcashNumber;       // GCash mobile number
+    public String gcashDetails;      // QR code link or notes
     public String qualityNotes;
     public String status;
     public String deliveryStatus;

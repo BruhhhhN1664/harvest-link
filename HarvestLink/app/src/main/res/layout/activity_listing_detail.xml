@@ -5,6 +5,15 @@
         android:orientation="vertical" android:padding="20dp">
     <TextView android:id="@+id/tvInfo" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="0dp" android:text="" android:textSize="16sp" />
+
+    <ImageView android:id="@+id/ivListingGrowerQr"
+        android:layout_width="140dp" android:layout_height="140dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        android:contentDescription="Grower QR Code" />
+
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="20dp" android:text="Place an order" android:textSize="18sp" android:textStyle="bold" android:textColor="@color/leaf" />
     <com.google.android.material.textfield.TextInputLayout
@@ -27,6 +36,24 @@
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="14dp" android:text="Pick delivery date" />
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="14dp" android:text="Payment Method" android:textSize="14sp" android:textStyle="bold" />
+    <Spinner android:id="@+id/spPaymentMethod" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:minHeight="48dp" />
+
+    <LinearLayout android:id="@+id/layoutGcash" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:visibility="gone">
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="10dp" android:hint="Your GCash Mobile Number (Sender)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etGcashNumber"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="phone" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="14dp" android:text="Payment terms" android:textSize="14sp" android:textStyle="bold" />
     <Spinner android:id="@+id/spPayment" android:layout_width="match_parent" android:layout_height="wrap_content"

@@ -1,10 +1,12 @@
 package com.harvestlink.app;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
@@ -13,7 +15,6 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.HashMap;
 import java.util.Map;
-
 
 public class OrderDetailActivity extends BaseActivity {
     private final FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -89,10 +90,32 @@ public class OrderDetailActivity extends BaseActivity {
         s.append("Price per kg: ").append(Util.peso(order.agreedPrice)).append("\n");
         s.append("Total: ").append(Util.peso(Util.total(order.agreedKg, order.agreedPrice))).append("\n");
         s.append("Delivery date: ").append(Util.date(order.deliveryDate)).append("\n");
+        String pm = order.paymentMethod == null ? "Cash on Delivery (COD)" : order.paymentMethod;
+        s.append("Payment method: ").append(pm).append("\n");
+        if ("GCash".equals(pm)) {
+            if (!Util.nz(order.gcashNumber).isEmpty()) {
+                s.append("GCash number: ").append(order.gcashNumber).append("\n");
+            }
+            if (!Util.nz(order.gcashDetails).isEmpty()) {
+                s.append("GCash QR Code: [Attached Picture]\n");
+            }
+        }
         s.append("Payment terms: ").append(Util.nz(order.paymentTerms)).append("\n");
         String notes = Util.nz(order.qualityNotes);
         s.append("Quality notes: ").append(notes.isEmpty() ? "-" : notes);
         tvDetails.setText(s.toString());
+
+        ImageView ivOrderQr = findViewById(R.id.ivOrderQr);
+        if ("GCash".equals(order.paymentMethod) && !Util.nz(order.gcashDetails).isEmpty()) {
+            try {
+                ivOrderQr.setImageURI(Uri.parse(order.gcashDetails));
+                ivOrderQr.setVisibility(View.VISIBLE);
+            } catch (Exception e) {
+                ivOrderQr.setVisibility(View.GONE);
+            }
+        } else {
+            ivOrderQr.setVisibility(View.GONE);
+        }
 
         boolean iAmGrower = me.uid.equals(order.growerId);
         boolean iAmBuyer = me.uid.equals(order.buyerId);

@@ -18,4 +18,13 @@
         <item>Within 15 days after delivery</item>
         <item>Other (see quality notes)</item>
     </string-array>
+    <string-array name="payment_methods">
+        <item>Cash on Delivery (COD)</item>
+        <item>GCash</item>
+    </string-array>
+    <string-array name="accepted_payment_options">
+        <item>Cash on Delivery &amp; GCash</item>
+        <item>Cash on Delivery only</item>
+        <item>GCash only</item>
+    </string-array>
 </resources>

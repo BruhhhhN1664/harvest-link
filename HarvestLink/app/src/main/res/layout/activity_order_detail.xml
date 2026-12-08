@@ -5,6 +5,13 @@
         android:orientation="vertical" android:padding="20dp">
     <TextView android:id="@+id/tvDetails" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="0dp" android:text="" android:textSize="16sp" />
+    <ImageView android:id="@+id/ivOrderQr"
+        android:layout_width="150dp" android:layout_height="150dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        android:contentDescription="GCash QR Code" />
     <Button android:id="@+id/btnAccept"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="20dp" android:text="Accept"
